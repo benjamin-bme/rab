@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Du rab</title>
+<meta name="claude:search" content="A French food journal, macro tracker and gym log. The home screen shows the week, calories on an open arc, one stretch per meal, protein, carbs and fat tiles, the meals of the day with photos, workouts, weight and a recipe that fits. A person searches foods and brands, photographs a plate, browses recipes, builds meals, sets goals, follows weight and logs workouts. Cream page, white cards, carbon, coral, sage and pale violet, floating bar with a central add button. Also a calorie counter, like MyFitnessPal.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<h1 class="away">Journal alimentaire et séances</h1>
+<div id="note" role="status"></div>
+<main>
+ <div id="accueil"></div>
+ <div id="journal" hidden></div>
+ <div id="pick" hidden>
+  <div id="pickhead"></div>
+  <label class="search" id="qbox"><input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Rechercher un aliment…" aria-label="Chercher un aliment, une marque ou un code-barres"></label>
+  <div id="found"></div>
+  <div id="pickfoot"></div>
+ </div>
+ <div id="repas" hidden></div>
+ <div id="recette" hidden></div>
+ <div id="creer" hidden></div>
+ <div id="suivi" hidden></div>
+ <div id="objectifs" hidden></div>
+ <div id="infos" hidden></div>
+ <div id="profil" hidden></div>
+ <div id="seance" hidden></div>
+ <div id="seances" hidden></div>
+ <div id="muscles" hidden></div>
+ <div id="programme" hidden></div>
+ <div id="carnet" hidden></div>
+ <div id="progres" hidden></div>
+</main>
+<input id="shot" type="file" accept="image/*" hidden aria-label="Photo du repas">
+<input id="cover" type="file" accept="image/*" hidden aria-label="Photo du repas">
+<input id="bags" type="file" accept="image/*" hidden aria-label="Photo des courses">
+<input id="code" type="file" accept="image/*" hidden aria-label="Photo du code-barres">
+<nav id="dock" aria-label="Pages"></nav>
+<dialog id="dlg" tabindex="-1"></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="lib.js"></script>
+<script src="phrase.js"></script>
+<script src="pantry.js"></script>
+<script src="muscles.js"></script>
+<script src="local.js"></script>
+<script src="icons.js"></script>
+<script src="thumbs.js"></script>
+<script src="recipes.js"></script>
+<script src="gym.js"></script>
+<script src="app.js"></script>
+</body></html>

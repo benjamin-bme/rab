@@ -1,0 +1,8 @@
+# Jamais de cles ni de secrets
+*.key
+*.pem
+*.crt
+id_ed25519*
+.env
+node_modules/
+*.zip
