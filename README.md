@@ -1,6 +1,6 @@
 # Du rab
 
-Une application web de nutrition et de musculation, hébergée sur mon propre serveur Linux, puis auditée et corrigée.
+Une application web de nutrition et de musculation, hébergée sur mon propre serveur Linux, puis auditée, corrigée et protégée contre les scans.
 
 Projet personnel réalisé avec l'aide d'une IA (code de l'application, guides et dépannage). J'ai choisi les fonctionnalités, testé l'application, installé le serveur et mené les tests de sécurité.
 
@@ -26,6 +26,7 @@ Ubuntu Server dans une machine virtuelle VirtualBox, en accès par pont.
 | Pare-feu | UFW : ports 22, 80 et 443 seulement |
 | Site | Nginx, HTTP redirigé vers HTTPS, certificat auto-signé |
 | Protections | `Content-Security-Policy`, `nosniff`, `Referrer-Policy` |
+| Blocage | Fail2ban : 20 erreurs en 60 secondes, bloqué 10 minutes |
 
 [Compte rendu 1 : héberger l'application](docs/tp1-serveur.md) · [Fichiers de configuration](serveur/)
 
@@ -40,6 +41,17 @@ Ubuntu Server dans une machine virtuelle VirtualBox, en accès par pont.
 
 [Compte rendu 2 : auditer le serveur](docs/tp2-audit.md)
 
+## La détection d'attaque
+
+Une machine Kali Linux scanne le site avec Nikto, avant et après l'installation de Fail2ban.
+
+| | Sans Fail2ban | Avec Fail2ban |
+| --- | --- | --- |
+| Requêtes envoyées | 8 197 en 25 secondes | 145, puis bloqué |
+| Scan | Terminé | Arrêté à environ 2 % |
+
+[Compte rendu 3 : repérer et bloquer une attaque](docs/tp3-detection.md)
+
 ## Tests
 
 `node --test app/tests/lib.test.js` vérifie les calculs. GitHub les relance à chaque envoi. `app/tests/page.test.js` pilote un vrai navigateur, dont un test qui vérifie que du code piégé n'est jamais exécuté.
@@ -47,7 +59,7 @@ Ubuntu Server dans une machine virtuelle VirtualBox, en accès par pont.
 ## Limites et suite
 
 - Certificat non reconnu par les navigateurs, serveur accessible seulement chez moi.
-- À venir : détecter et bloquer une attaque, isoler le serveur dans une DMZ, sauvegarder et restaurer.
+- À venir : isoler le serveur dans une DMZ, sauvegarder et restaurer.
 
 ## Sources
 
