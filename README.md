@@ -1,6 +1,6 @@
 # Du rab
 
-Une application web de nutrition et de musculation, hébergée sur mon propre serveur Linux, puis auditée, corrigée et protégée contre les scans.
+Une application web de nutrition et de musculation, hébergée sur mon propre serveur Linux, puis auditée, corrigée et isolée dans une DMZ.
 
 Projet personnel réalisé avec l'aide d'une IA (code de l'application, guides et dépannage). J'ai choisi les fonctionnalités, testé l'application, installé le serveur et mené les tests de sécurité.
 
@@ -18,7 +18,7 @@ HTML, CSS et JavaScript, sans framework.
 
 ## Le serveur
 
-Ubuntu Server dans une machine virtuelle VirtualBox, en accès par pont.
+Ubuntu Server dans une machine virtuelle VirtualBox, placée dans une DMZ derrière un pare-feu OPNsense.
 
 | Élément | Réglage |
 | --- | --- |
@@ -52,6 +52,18 @@ Une machine Kali Linux scanne le site avec Nikto, avant et après l'installation
 
 [Compte rendu 3 : repérer et bloquer une attaque](docs/tp3-detection.md)
 
+## L'isolation du réseau
+
+Un pare-feu OPNsense sépare trois zones : la maison, l'administration et la DMZ, où se trouve le serveur.
+
+| Depuis | Vers | Avant | Après |
+| --- | --- | --- | --- |
+| Le serveur | La box de la maison | Autorisé | Bloqué |
+| Une machine attaquante | SSH | Ouvert | Bloqué |
+| Un visiteur | Le site | Autorisé | Autorisé |
+
+[Compte rendu 4 : isoler le serveur dans une DMZ](docs/tp4-dmz.md)
+
 ## Tests
 
 `node --test app/tests/lib.test.js` vérifie les calculs. GitHub les relance à chaque envoi. `app/tests/page.test.js` pilote un vrai navigateur, dont un test qui vérifie que du code piégé n'est jamais exécuté.
@@ -59,7 +71,7 @@ Une machine Kali Linux scanne le site avec Nikto, avant et après l'installation
 ## Limites et suite
 
 - Certificat non reconnu par les navigateurs, serveur accessible seulement chez moi.
-- À venir : isoler le serveur dans une DMZ, sauvegarder et restaurer.
+- À venir : sauvegarder et restaurer, Active Directory, Azure.
 
 ## Sources
 
